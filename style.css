@@ -17,55 +17,61 @@ body {
     color: var(--dark-ink);
     line-height: 1.6;
 
-    /* PAGE SKELETON - CSS GRID */
+    /* MOBILE-FIRST PAGE GRID */
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-        "masthead masthead"
-        "side     main"
-        "foot     foot";
-    gap: 16px;
+        "masthead"
+        "main"
+        "side"
+        "foot";
+    gap: 12px;
 }
 
-/* GRID AREA ASSIGNMENTS */
+/* GRID AREAS */
 
 .site-header {
     grid-area: masthead;
-}
-
-.shop-sidebar {
-    grid-area: side;
 }
 
 main {
     grid-area: main;
 }
 
+.shop-sidebar {
+    grid-area: side;
+}
+
 footer {
     grid-area: foot;
 }
 
-/* HEADER - FLEXBOX */
+/* HEADER - MOBILE FLEXBOX */
 
 .site-header {
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     background-color: var(--brand-color);
-    padding: 25px 40px;
+    padding: 20px;
     border-bottom: 5px solid #d88b20;
 }
 
 .site-header h1 {
     margin: 0;
-    font-size: 42px;
+    font-size: 32px;
     color: #ffffff;
+    text-align: center;
 }
 
 .site-header nav ul {
     display: flex;
     align-items: center;
-    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
     list-style: none;
     padding: 0;
     margin: 0;
@@ -76,6 +82,7 @@ footer {
 }
 
 .site-header nav a {
+    display: inline-block;
     text-decoration: none;
     color: white;
     background-color: #8b4513;
@@ -92,7 +99,8 @@ footer {
 
 .shop-sidebar {
     align-self: start;
-    margin: 24px 0 24px 20px;
+    min-width: 0;
+    margin: 16px 20px;
     padding: 20px;
     background-color: white;
     border: 2px solid #f1d4a8;
@@ -141,16 +149,16 @@ footer {
 main {
     min-width: 0;
     width: 100%;
-    margin: 24px 0;
+    margin: 16px 0;
     padding: 0 20px;
     text-align: center;
 }
 
 main > h2 {
-    font-size: 32px;
+    font-size: 26px;
     color: #8b4513;
     margin-bottom: 5px;
-    height: 100px;
+    min-height: 100px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -286,9 +294,10 @@ footer p {
 /* STORY PAGE */
 
 .story {
+    width: 100%;
     max-width: 800px;
     margin: 40px auto;
-    padding: 40px;
+    padding: 25px;
     background-color: white;
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
@@ -310,9 +319,10 @@ footer p {
 /* FACEBOOK BOX */
 
 .facebook-box {
+    width: 100%;
     max-width: 800px;
     margin: 40px auto;
-    padding: 40px;
+    padding: 25px;
     background-color: white;
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
@@ -334,9 +344,10 @@ footer p {
 }
 
 .product-info {
+    width: 100%;
     max-width: 800px;
     margin: 30px auto;
-    padding: 30px;
+    padding: 20px;
     background-color: white;
     border-radius: 15px;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
@@ -348,9 +359,10 @@ footer p {
 }
 
 .ingredients {
+    width: 100%;
     max-width: 500px;
     margin: 30px auto;
-    padding: 25px 40px;
+    padding: 25px;
     background-color: #fff3d6;
     border: 2px solid #d9b77a;
     border-radius: 15px;
@@ -376,15 +388,11 @@ footer p {
     padding: 12px;
 }
 
-.specifications th {
-    font-weight: bold;
-}
-
 /* PRODUCT IMAGE */
 
 .product-image {
-    width: 400px;
-    max-width: 100%;
+    width: 100%;
+    max-width: 400px;
     margin: 30px auto;
     padding: 15px;
     background-color: white;
@@ -464,54 +472,56 @@ footer p {
     background: #6f472d;
 }
 
-/* RESPONSIVE DESIGN */
+/* TABLET AND DESKTOP - ENHANCE UPWARD */
 
-@media (max-width: 700px) {
+@media (min-width: 700px) {
 
     body {
-        grid-template-columns: 1fr;
+        grid-template-columns: 220px minmax(0, 1fr);
         grid-template-areas:
-            "masthead"
-            "side"
-            "main"
-            "foot";
+            "masthead masthead"
+            "side     main"
+            "foot     foot";
+        gap: 16px;
     }
 
     .site-header {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 25px 40px;
     }
 
     .site-header h1 {
-        font-size: 32px;
+        font-size: 42px;
+        text-align: left;
     }
 
     .site-header nav ul {
-        justify-content: center;
-        flex-wrap: wrap;
+        gap: 20px;
     }
 
     .shop-sidebar {
-        margin: 16px 20px 0;
+        margin: 24px 0 24px 20px;
     }
 
     main {
-        margin: 10px 0;
+        margin: 24px 0;
     }
 
     main > h2 {
-        font-size: 26px;
+        font-size: 32px;
     }
 
     .story,
     .facebook-box {
-        margin: 20px;
-        padding: 25px;
+        padding: 40px;
     }
 
     .product-info {
-        margin: 20px;
-        padding: 20px;
+        padding: 30px;
+    }
+
+    .ingredients {
+        padding: 25px 40px;
     }
 }
