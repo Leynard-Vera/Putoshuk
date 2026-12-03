@@ -1,3 +1,4 @@
+
 :root {
     --brand-color: #f4b942;
     --dark-ink: #4a2c20;
@@ -17,8 +18,7 @@ body {
     line-height: 1.6;
 }
 
-
-
+/* HEADER */
 
 .site-header {
     display: flex;
@@ -37,6 +37,7 @@ body {
 
 .site-header nav ul {
     display: flex;
+    align-items: center;
     gap: 20px;
     list-style: none;
     padding: 0;
@@ -60,8 +61,7 @@ body {
     background-color: #5f2f12;
 }
 
-
-
+/* MAIN CONTENT */
 
 main {
     max-width: 1100px;
@@ -69,8 +69,6 @@ main {
     padding: 0 20px;
     text-align: center;
 }
-
-
 
 main > h2 {
     font-size: 32px;
@@ -95,6 +93,7 @@ main > img {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
 }
 
+/* SECTIONS */
 
 section {
     margin-top: 30px;
@@ -106,12 +105,22 @@ section > h2 {
     margin-bottom: 25px;
 }
 
-article {
-    display: inline-block;
-    vertical-align: top;
-    width: 45%;
+/* PRODUCT GRID - FLEXBOX */
+
+.product-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+}
+
+/* PRODUCT CARDS */
+
+.product-card {
+    flex: 1 1 240px;
+    min-width: 0;
     min-height: 430px;
-    margin: 15px;
+    margin: 0;
     padding: 25px;
     background-color: white;
     border-radius: 15px;
@@ -120,32 +129,33 @@ article {
     transition: 0.3s;
 }
 
-article:hover {
+.product-card:hover {
     transform: translateY(-7px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
-article h4 {
+.product-card h4 {
     font-size: 21px;
     color: #8b4513;
     margin-top: 0;
 }
 
-article p {
+.product-card p {
     color: #6b4b3e;
     min-height: 100px;
 }
 
-article img {
+.product-card img {
     display: block;
     width: 240px;
+    max-width: 100%;
     height: 160px;
     object-fit: cover;
     margin: 15px auto;
     border-radius: 12px;
 }
 
-article a {
+.product-card a {
     display: inline-block;
     margin-top: 10px;
     padding: 10px 20px;
@@ -157,12 +167,11 @@ article a {
     transition: 0.3s;
 }
 
-article a:hover {
+.product-card a:hover {
     background-color: #c97915;
 }
 
-
-
+/* BEVERAGES LINK */
 
 section h3 {
     margin: 40px 0;
@@ -184,7 +193,7 @@ section h3 a:hover {
     transform: scale(1.05);
 }
 
-
+/* FOOTER */
 
 footer {
     margin-top: 50px;
@@ -198,8 +207,7 @@ footer p {
     margin: 5px;
 }
 
-
-
+/* STORY PAGE */
 
 .story {
     max-width: 800px;
@@ -223,6 +231,7 @@ footer p {
     margin-bottom: 20px;
 }
 
+/* FACEBOOK BOX */
 
 .facebook-box {
     max-width: 800px;
@@ -240,8 +249,7 @@ footer p {
     margin-top: 20px;
 }
 
-
-
+/* PRODUCT DETAILS */
 
 .product-title {
     text-align: center;
@@ -278,7 +286,7 @@ footer p {
     padding: 5px;
 }
 
-
+/* SPECIFICATIONS TABLE */
 
 .specifications {
     width: 100%;
@@ -296,11 +304,11 @@ footer p {
     font-weight: bold;
 }
 
-
 /* PRODUCT IMAGE */
 
 .product-image {
     width: 400px;
+    max-width: 100%;
     margin: 30px auto;
     padding: 15px;
     background-color: white;
@@ -317,6 +325,7 @@ footer p {
     border-radius: 10px;
 }
 
+/* RESPONSIVE DESIGN */
 
 @media (max-width: 700px) {
 
@@ -335,16 +344,12 @@ footer p {
         flex-wrap: wrap;
     }
 
-    article {
-        width: 90%;
-        margin: 15px auto;
-    }
-
     main > h2 {
         font-size: 26px;
     }
 }
 
+/* ORDER FORM */
 
 .order-form form {
     display: flex;
